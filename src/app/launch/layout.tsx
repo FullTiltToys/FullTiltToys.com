@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Inter } from "next/font/google";
+import { Jost } from "next/font/google";
 
-const otoFont = Inter({
+const otoFont = Jost({
   subsets: ["latin"],
   weight: ["300", "400"],
   variable: "--font-oto",
@@ -12,5 +12,12 @@ export default function LaunchLayout({
 }: {
   children: ReactNode;
 }) {
-  return <div className={otoFont.variable}>{children}</div>;
+  return (
+    <div
+      className={`${otoFont.variable} ${otoFont.className}`}
+      style={{ background: "#0B0B0C", minHeight: "100%" }}
+    >
+      {children}
+    </div>
+  );
 }

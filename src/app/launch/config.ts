@@ -1,11 +1,11 @@
 export const oto = {
   title: "OTO",
-  opening: "An object of some weight.",
-  request: "Request access",
-  statement: "Stainless steel.\nNo batteries.\nNo electronics.",
-  signupTitle: "Be first.",
-  signupText: "Private launch pricing, by email only.",
-  thanks: "Thank you. You'll hear from us first.",
+  opening: "Curiously controllable.",
+  request: "Join the list",
+  lines: ["Stainless steel.", "No batteries.", "No electronics."] as const,
+  signupTitle: "Join the list.",
+  signupText: "Receive a private offer at launch.",
+  thanks: "You're on the list.",
   testMode: "Test mode",
   emailLabel: "Email",
   invalidEmail: "Enter a valid email.",
@@ -19,4 +19,15 @@ export const oto = {
     detail: { src: "", alt: "" },
     desk: { src: "", alt: "" },
   },
+} as const;
+
+export const mark = {
+  width: 260,
+  height: 80,
+  r: 36,
+  stroke: 1.35,
+  o1: { x: 40, y: 40 },
+  o2: { x: 200, y: 40 },
+  tBar: { x1: 88, y1: 4, x2: 152, y2: 4 },
+  tStem: { x1: 120, y1: 4, x2: 120, y2: 76 },
 } as const;

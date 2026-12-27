@@ -3,6 +3,7 @@
   --oto-text: #edebe6;
   --oto-mute: #8c8a85;
   --oto-font: var(--font-oto), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --oto-ease: cubic-bezier(0.22, 0.1, 0.18, 1);
   background: var(--oto-bg);
   color: var(--oto-text);
   font-family: var(--oto-font);
@@ -10,6 +11,7 @@
   font-size: 1rem;
   line-height: 1.45;
   min-height: 100dvh;
+  touch-action: pan-y;
 }
 
 .oto a {
@@ -25,17 +27,29 @@
   outline-offset: 4px;
 }
 
-.oto-screen {
+.oto-hero {
   position: relative;
-  display: flex;
-  min-height: 100dvh;
-  min-height: 100svh;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 5.5rem 1.5rem 4.5rem;
-  text-align: center;
+  height: 420svh;
+  background: var(--oto-bg);
+}
+
+.oto-hero.is-static {
+  height: 100svh;
+}
+
+.oto-hero-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   overflow: hidden;
+  background: var(--oto-bg);
+}
+
+.oto-hole {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .oto-photo {
@@ -47,21 +61,69 @@
   pointer-events: none;
 }
 
-.oto-copy {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  width: min(34rem, 100%);
-  flex-direction: column;
-  align-items: center;
+.oto-photo-detail {
+  z-index: 0;
+  opacity: 0;
 }
 
 .oto-mark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   margin: 0;
-  font-size: clamp(4.5rem, 22vw, 9.5rem);
-  font-weight: 300;
-  letter-spacing: 0.12em;
-  line-height: 0.9;
+  display: flex;
+  pointer-events: none;
+  color: var(--oto-text);
+}
+
+.oto-mark-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.oto-mark-svg.is-fit {
+  width: min(78vw, 34rem);
+  height: auto;
+  margin: auto;
+  aspect-ratio: 260 / 80;
+}
+
+.oto-ring,
+.oto-tee {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.oto-mark-svg.is-live .oto-ring {
+  animation: oto-stroke 1s var(--oto-ease) forwards;
+}
+
+.oto-mark-svg.is-live .oto-tee {
+  animation: oto-stroke 0.45s var(--oto-ease) 1s forwards;
+}
+
+.oto-sheen {
+  opacity: 0;
+}
+
+.oto-mark-svg.is-live .oto-sheen {
+  animation: oto-in 0.6s var(--oto-ease) 1.05s forwards;
+}
+
+.oto-open {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + clamp(2.6rem, 8vw, 4.6rem));
+  z-index: 2;
+  display: flex;
+  width: min(34rem, calc(100% - 3rem));
+  transform: translateX(-50%);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
 }
 
 .oto-line {
@@ -87,12 +149,57 @@
 }
 
 .oto-statement {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 5.5rem 1.5rem 4.5rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.oto-said {
   margin: 0;
   font-size: clamp(1.35rem, 5.4vw, 2.1rem);
   font-weight: 300;
   letter-spacing: 0.02em;
   line-height: 1.35;
-  white-space: pre-line;
+  opacity: 0;
+}
+
+.oto-screen {
+  position: relative;
+  display: flex;
+  min-height: 100dvh;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.5rem 4.5rem;
+  text-align: center;
+  overflow: hidden;
+  background: var(--oto-bg);
+}
+
+.oto-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(34rem, 100%);
+  flex-direction: column;
+  align-items: center;
+}
+
+.oto-copy.is-done .oto-field,
+.oto-copy.is-done .oto-actions,
+.oto-copy.is-done .oto-error {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .oto-head {
@@ -104,6 +211,7 @@
 }
 
 .oto-form {
+  position: relative;
   margin-top: 2.25rem;
   width: min(22rem, 100%);
   text-align: left;
@@ -112,7 +220,6 @@
 .oto-field {
   width: 100%;
   border: 0;
-  border-bottom: 1px solid var(--oto-mute);
   border-radius: 0;
   background: transparent;
   color: var(--oto-text);
@@ -128,8 +235,58 @@
   color: var(--oto-mute);
 }
 
-.oto-field[aria-invalid="true"] {
-  border-bottom-color: var(--oto-text);
+.oto-ink {
+  position: relative;
+  height: 1px;
+  pointer-events: none;
+}
+
+.oto-rule {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--oto-mute);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.oto-ink.is-drawn .oto-rule {
+  transform: scaleX(1);
+  transition: transform 1.15s var(--oto-ease);
+}
+
+.oto-ink-svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  opacity: 0;
+  overflow: visible;
+  transform: translateY(-50%);
+}
+
+.oto-ink.is-ok {
+  height: 1px;
+}
+
+.oto-ink.is-ok .oto-rule {
+  opacity: 0;
+}
+
+.oto-ink.is-ok .oto-ink-svg {
+  opacity: 1;
+}
+
+.oto-ink-line,
+.oto-ink-check {
+  stroke: var(--oto-text);
+  stroke-width: 1.15;
+  fill: none;
+}
+
+.oto-ink-check {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
 .oto-actions {
@@ -165,6 +322,10 @@
   color: var(--oto-mute);
 }
 
+.oto-actions .oto-note {
+  margin: 0;
+}
+
 .oto-error {
   color: var(--oto-text);
 }
@@ -187,11 +348,12 @@
   font-size: 1rem;
   font-weight: 300;
   color: var(--oto-mute);
-  animation: oto-in 1s ease both;
+  animation: oto-in 1s var(--oto-ease) both;
 }
 
 .oto-end {
   justify-content: flex-end;
+  scroll-margin-top: 0;
 }
 
 .oto-end .oto-copy {
@@ -223,23 +385,6 @@
   color: var(--oto-mute);
 }
 
-.oto-fade {
-  opacity: 0;
-}
-
-.oto-fade.is-in {
-  animation: oto-in 1s ease both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .oto-fade,
-  .oto-fade.is-in,
-  .oto-thanks {
-    animation: none;
-    opacity: 1;
-  }
-}
-
 @keyframes oto-in {
   from {
     opacity: 0;
@@ -249,8 +394,48 @@
   }
 }
 
+@keyframes oto-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oto-hero {
+    height: 100svh;
+  }
+
+  .oto-ring,
+  .oto-tee,
+  .oto-sheen,
+  .oto-open,
+  .oto-thanks,
+  .oto-mark-svg.is-live .oto-ring,
+  .oto-mark-svg.is-live .oto-tee,
+  .oto-mark-svg.is-live .oto-sheen {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .oto-open.is-in,
+  .oto-statement.is-in,
+  .oto-said.is-in {
+    opacity: 1;
+  }
+
+  .oto-ink.is-drawn .oto-rule {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
+
 @media (min-width: 800px) {
-  .oto-screen {
+  .oto-screen,
+  .oto-statement {
     padding: 6rem 3rem 5rem;
   }
 
@@ -258,7 +443,7 @@
     font-size: 1.05rem;
   }
 
-  .oto-statement {
+  .oto-said {
     font-size: 2.1rem;
   }
 

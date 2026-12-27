@@ -28,17 +28,57 @@ export default function Image() {
       >
         <div
           style={{
-            fontSize: 180,
-            fontWeight: 300,
-            letterSpacing: 28,
-            lineHeight: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
-          {oto.title}
+          <div
+            style={{
+              width: 118,
+              height: 118,
+              border: "3px solid #EDEBE6",
+              borderRadius: 118,
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              width: 92,
+              height: 118,
+              marginLeft: 22,
+              marginRight: 22,
+            }}
+          >
+            <div
+              style={{
+                width: 92,
+                height: 3,
+                background: "#EDEBE6",
+              }}
+            />
+            <div
+              style={{
+                width: 3,
+                height: 115,
+                background: "#EDEBE6",
+              }}
+            />
+          </div>
+          <div
+            style={{
+              width: 118,
+              height: 118,
+              border: "3px solid #EDEBE6",
+              borderRadius: 118,
+            }}
+          />
         </div>
         <div
           style={{
-            marginTop: 28,
+            marginTop: 36,
             fontSize: 28,
             color: "#8C8A85",
             fontWeight: 300,

@@ -1,0 +1,270 @@
+.oto {
+  --oto-bg: #0b0b0c;
+  --oto-text: #edebe6;
+  --oto-mute: #8c8a85;
+  --oto-font: var(--font-oto), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--oto-bg);
+  color: var(--oto-text);
+  font-family: var(--oto-font);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.45;
+  min-height: 100dvh;
+}
+
+.oto a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.oto a:hover,
+.oto a:focus-visible,
+.oto button:focus-visible,
+.oto input:focus-visible {
+  outline: 1px solid var(--oto-text);
+  outline-offset: 4px;
+}
+
+.oto-screen {
+  position: relative;
+  display: flex;
+  min-height: 100dvh;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.5rem 4.5rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.oto-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.oto-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(34rem, 100%);
+  flex-direction: column;
+  align-items: center;
+}
+
+.oto-mark {
+  margin: 0;
+  font-size: clamp(4.5rem, 22vw, 9.5rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  line-height: 0.9;
+}
+
+.oto-line {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--oto-mute);
+}
+
+.oto-go {
+  margin-top: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--oto-mute);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--oto-mute);
+}
+
+.oto-statement {
+  margin: 0;
+  font-size: clamp(1.35rem, 5.4vw, 2.1rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+.oto-head {
+  margin: 0;
+  font-size: clamp(2.4rem, 12vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.oto-form {
+  margin-top: 2.25rem;
+  width: min(22rem, 100%);
+  text-align: left;
+}
+
+.oto-field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--oto-mute);
+  border-radius: 0;
+  background: transparent;
+  color: var(--oto-text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 2.4;
+  padding: 0;
+  outline: none;
+}
+
+.oto-field::placeholder {
+  color: var(--oto-mute);
+}
+
+.oto-field[aria-invalid="true"] {
+  border-bottom-color: var(--oto-text);
+}
+
+.oto-actions {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+
+.oto-submit {
+  border: 0;
+  background: none;
+  color: var(--oto-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+
+.oto-submit:disabled {
+  color: var(--oto-mute);
+}
+
+.oto-note,
+.oto-error {
+  margin: 0.85rem 0 0;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--oto-mute);
+}
+
+.oto-error {
+  color: var(--oto-text);
+}
+
+.oto-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.oto-thanks {
+  margin: 0;
+  max-width: 18rem;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--oto-mute);
+  animation: oto-in 1s ease both;
+}
+
+.oto-end {
+  justify-content: flex-end;
+}
+
+.oto-end .oto-copy {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.oto-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding-top: 1.5rem;
+}
+
+.oto-logo {
+  display: block;
+  height: 0.7rem;
+  width: auto;
+}
+
+.oto-mail {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--oto-mute);
+}
+
+.oto-fade {
+  opacity: 0;
+}
+
+.oto-fade.is-in {
+  animation: oto-in 1s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oto-fade,
+  .oto-fade.is-in,
+  .oto-thanks {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@keyframes oto-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 800px) {
+  .oto-screen {
+    padding: 6rem 3rem 5rem;
+  }
+
+  .oto-line {
+    font-size: 1.05rem;
+  }
+
+  .oto-statement {
+    font-size: 2.1rem;
+  }
+
+  .oto-foot {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 2rem;
+  }
+}
